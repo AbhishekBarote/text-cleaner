@@ -1,0 +1,34 @@
+openapi: 3.0.0
+info:
+  title: Text Cleaner Tool
+  version: "1.0.0"
+  description: Clean text by removing special characters
+
+paths:
+  /clean-text:
+    post:
+      operationId: cleanText
+      summary: Remove special characters from text
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - text
+              properties:
+                text:
+                  type: string
+      responses:
+        "200":
+          description: Cleaned text
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  original:
+                    type: string
+                  cleaned:
+                    type: string
